@@ -72,12 +72,12 @@ const navItems: NavItem[] = [
   },
   {
     label: "Learn",
-    href: "#",
-    hasDropdown: false,
+    href: "/faq",
+    hasDropdown: true,
     dropdownItems: [
-      { label: "Articles", href: "/learn/articles" },
-      { label: "Guides", href: "/learn/guides" },
-      { label: "Webinars", href: "/learn/webinars" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Fees and terms", href: "/fees" },
+      { label: "About us", href: "/about" },
     ],
   },
 ];

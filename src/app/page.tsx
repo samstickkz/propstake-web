@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageLayout from "@/components/layouts/page-layout";
 import Hero from "@/components/home/hero";
 import FeaturedListings from "@/components/home/featured-listings";
+import ComingSoonProjects from "@/components/home/coming-soon";
 import MarketSection from "@/components/home/market-section";
 import CTASection from "@/components/home/cta";
 import ReferralSection from "@/components/home/referral";
@@ -22,6 +23,7 @@ export default function Home() {
       <PageLayout>
         <Hero />
         <FeaturedListings />
+        <ComingSoonProjects />
         <Analytics />
         <HowItWorks />
         <MarketSection />

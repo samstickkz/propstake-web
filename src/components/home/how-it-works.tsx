@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { appLinks } from "@/lib/site-facts";
 import SectionHeader from "./section-header";
 
 interface HowItWorksProps {
@@ -97,12 +98,10 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                   With two completed projects in Nigeria, our track record
                   speaks for itself.{" "}
                   <Link
-                    href="https://www.google.com/search?q=npj+service+Apartment&oq=npj&gs_lcrp=EgZjaHJvbWUqBggEEEUYOzIGCAAQRRg9MgYIARBFGDkyBggCEEUYOzIGCAMQRRg7MgYIBBBFGDsyBggFEEUYPTIGCAYQRRg80gEIMzIzMWowajSoAgCwAgE&sourceid=chrome&ie=UTF-8&zx=1758153499130&no_sw_cr=1"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/#coming-soon"
                     className="text-[#1E7791] underline hover:no-underline"
                   >
-                    Explore Our Projects. (NPJ Service Apartments)
+                    See our projects, including NPJ Serviced Apartments
                   </Link>
                 </motion.p>
 
@@ -110,8 +109,11 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                   variants={itemVariants}
                   className=" flex-wrap gap-4 md:flex hidden "
                 >
+                  {appLinks.ios && (
+
                   <Link
-                    href="https://apps.apple.com"
+
+                    href={appLinks.ios}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition-transform hover:scale-105"
@@ -124,6 +126,7 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                       className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
                     />
                   </Link>
+                  )}
                   <Link
                     href="https://play.google.com/store/apps/details?id=com.prostake.app"
                     target="_blank"
@@ -229,8 +232,11 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                   variants={itemVariants}
                   className="flex items-center gap-4 md:mx-0 mx-auto w-full"
                 >
+                  {appLinks.ios && (
+
                   <Link
-                    href="https://apps.apple.com"
+
+                    href={appLinks.ios}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition-transform hover:scale-105"
@@ -243,6 +249,7 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                       className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
                     />
                   </Link>
+                  )}
                   <Link
                     href="https://play.google.com/store/apps/details?id=com.prostake.app"
                     target="_blank"

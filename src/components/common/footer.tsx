@@ -32,6 +32,7 @@ const footerLinks = [
     links: [
       { name: "About us", href: "/about" },
       { name: "FAQ", href: "/faq" },
+      { name: "Fees and terms", href: "/fees" },
       { name: "How it works", href: "/#how-it-works" },
       { name: "Contact", href: "https://wa.link/ionezt" },
     ],

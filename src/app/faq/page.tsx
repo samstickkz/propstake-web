@@ -27,12 +27,16 @@ const faqs = [
     a: "New-build apartments are often sold in three handover conditions. White Frame is a bare shell with services connected. Renovated has floors, walls, ceilings and internal doors finished but no furniture. Fully furnished is turnkey, including appliances. Each costs a different amount for the same apartment.",
   },
   {
+    q: "What is the minimum investment?",
+    a: "You can invest from ₦50,000 in a fractional (Invest) listing. Rent and sale listings are priced per property.",
+  },
+  {
     q: "What returns will I make?",
     a: "We do not promise returns, and you should be sceptical of any platform that does. Property values can fall as well as rise, rental income varies, and off-plan developments can be delivered late. Where a listing shows projected figures, those come from the seller and are projections, not guarantees.",
   },
   {
     q: "What fees are there?",
-    a: "Fees depend on the property and are shown on the listing where the seller has published them. Buildings with shared facilities usually charge an ongoing service fee per square metre, which covers security, reception, maintenance and the shared amenities. If a fee is not shown, ask us before committing.",
+    a: "Our own platform fees, payout schedule and exit terms are on the Fees and terms page (propstake.org/fees). Property costs depend on the listing and are shown on it where the seller has published them. Buildings with shared facilities usually charge an ongoing service fee per square metre, which covers security, reception, maintenance and the shared amenities. If a fee is not shown, ask us before committing.",
   },
   {
     q: "Do I get ownership documents?",

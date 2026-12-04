@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { appLinks } from "@/lib/site-facts";
 
 export default function Hero() {
   const containerVariants = {
@@ -78,8 +79,11 @@ export default function Hero() {
               variants={itemVariants}
               className="flex flex-wrap gap-4 w-full"
             >
+              {appLinks.ios && (
+
               <Link
-                href="https://apps.apple.com"
+
+                href={appLinks.ios}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-transform hover:scale-105"
@@ -92,6 +96,7 @@ export default function Hero() {
                   className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
                 />
               </Link>
+              )}
               <Link
                 href="https://play.google.com/store/apps/details?id=com.prostake.app"
                 target="_blank"
