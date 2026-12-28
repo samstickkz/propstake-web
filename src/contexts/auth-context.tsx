@@ -26,6 +26,8 @@ type AuthState = {
     fname?: string,
   ) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<{ error: string | null }>;
+  updatePassword: (password: string) => Promise<{ error: string | null }>;
 };
 
 const AuthContext = createContext<AuthState | undefined>(undefined);
@@ -71,8 +73,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     router.refresh();
   }, [router]);
 
+  const requestPasswordReset = useCallback(async (email: string) => {
+    const { error } = await supabaseBrowser.auth.resetPasswordForEmail(
+      email.trim(),
+      { redirectTo: `${window.location.origin}/reset-password` },
+    );
+    return { error: error?.message ?? null };
+  }, []);
+
+  const updatePassword = useCallback(async (password: string) => {
+    const { error } = await supabaseBrowser.auth.updateUser({ password });
+    return { error: error?.message ?? null };
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, ready, signIn, signUp, signOut }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        ready,
+        signIn,
+        signUp,
+        signOut,
+        requestPasswordReset,
+        updatePassword,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

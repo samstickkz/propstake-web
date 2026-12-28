@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Account, admin and API routes carry no search value and are per-user.
-        disallow: ["/admin", "/api/", "/favorites", "/signin", "/signup"],
+        disallow: ["/admin", "/api/", "/favorites", "/signin", "/signup", "/forgot-password", "/reset-password"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

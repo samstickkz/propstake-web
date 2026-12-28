@@ -66,6 +66,14 @@ function SignInForm() {
             onChange={(e) => setPassword(e.target.value)}
             className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
           />
+          <div className="text-right">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-emerald-700 hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
           {err && <p className="text-sm text-red-600">{err}</p>}
         </div>
         <button
