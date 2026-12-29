@@ -31,7 +31,7 @@ export default function OpengraphImage() {
             real estate, globally.
           </div>
           <div style={{ marginTop: 28, fontSize: 32, opacity: 0.9 }}>
-            Fractional ownership and verified listings across the UAE, Saudi Arabia and Nigeria.
+            Fractional ownership and listings in the UAE, Georgia, Serbia, Nigeria and the UK.
           </div>
         </div>
         <div style={{ fontSize: 30, opacity: 0.85 }}>www.propstake.org</div>

@@ -21,16 +21,6 @@ const marketsData = [
     description:
       "Invest in high-growth properties across the United Arab Emirates and start earning passive income effortlessly.",
   },
-  {
-    country: "Saudi Arabia",
-    flagSrc:
-      "https://ik.imagekit.io/4pztqoubze/landing-page/saudi%20arabia.png?updatedAt=1741194736893",
-    imageSrc:
-      "https://ik.imagekit.io/4pztqoubze/landing-page/Rectangle%202826(2)(1).png?updatedAt=1741194985664",
-    title: "Exclusive Access to a Booming Real Estate Market",
-    description:
-      "Invest in premium commercial and residential properties traditionally reserved for high-net-worth individuals—now accessible to you.",
-  },
 ];
 
 export default function MarketSection() {
@@ -173,7 +163,8 @@ export default function MarketSection() {
           </div>
         </div>
 
-        {/* Carousel Controls */}
+        {/* Carousel controls: only useful with more than one market */}
+        {marketsData.length > 1 && (
         <div className="embla__controls flex items-center justify-center gap-x-10 mt-12">
             <div className="embla__buttons flex items-center gap-x-4">
                  <PrevButton onClick={scrollPrev} disabled={prevBtnDisabled} />
@@ -189,6 +180,7 @@ export default function MarketSection() {
                 ))}
             </div>
         </div>
+        )}
       </div>
     </div>
   );

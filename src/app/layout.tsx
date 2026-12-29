@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "Dubai real estate",
     "Qatar real estate",
     "UAE property investment",
-    "Saudi Arabia real estate",
     "Middle East property market",
     "Nigeria real estate",
     "Kenya real estate",

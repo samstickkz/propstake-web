@@ -79,20 +79,6 @@ export default function Hero() {
               className="flex flex-wrap gap-4 w-full"
             >
               <Link
-                href="https://apps.apple.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-transform hover:scale-105"
-              >
-                <Image
-                  src="https://ik.imagekit.io/4pztqoubze/landing-page/Frame%201000002218(1).png?updatedAt=1741189460160"
-                  alt="Download on the App Store"
-                  width={140}
-                  height={42}
-                  className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
-                />
-              </Link>
-              <Link
                 href="https://play.google.com/store/apps/details?id=com.prostake.app"
                 target="_blank"
                 rel="noopener noreferrer"

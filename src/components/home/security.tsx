@@ -83,13 +83,13 @@ export default function WealthSecuritySection() {
                 </p>
               </div>
 
-              {/* Saudi Arabia Fund Card */}
+              {/* Nigeria Fund Card */}
               <div className="border-[0.5px] border-gray-500/80 rounded-2xl p-6">
                 <div className="mb-4">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-black border border-gray-700 rounded-full">
                     <Image
                       src="https://res.cloudinary.com/dxwxyv9ry/image/upload/v1727526602/b3ccc9k2ibrclmiequxt.webp"
-                      alt="Saudi Arabia Flag"
+                      alt="Nigeria Flag"
                       width={20}
                       height={20}
                       className="rounded-full"

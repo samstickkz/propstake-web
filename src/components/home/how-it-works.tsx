@@ -111,20 +111,6 @@ export default function HowItWorks({ id }: HowItWorksProps) {
                   className=" flex-wrap gap-4 md:flex hidden "
                 >
                   <Link
-                    href="https://apps.apple.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-transform hover:scale-105"
-                  >
-                    <Image
-                      src="https://ik.imagekit.io/4pztqoubze/landing-page/Frame%201000002218(1).png?updatedAt=1741189460160"
-                      alt="Download on the App Store"
-                      width={140}
-                      height={42}
-                      className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
-                    />
-                  </Link>
-                  <Link
                     href="https://play.google.com/store/apps/details?id=com.prostake.app"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -227,22 +213,8 @@ export default function HowItWorks({ id }: HowItWorksProps) {
 
                 <motion.div
                   variants={itemVariants}
-                  className="flex items-center gap-4 md:mx-0 mx-auto w-full"
+                  className="flex items-center justify-center md:justify-start gap-4 md:mx-0 mx-auto w-full"
                 >
-                  <Link
-                    href="https://apps.apple.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-transform hover:scale-105"
-                  >
-                    <Image
-                      src="https://ik.imagekit.io/4pztqoubze/landing-page/Frame%201000002218(1).png?updatedAt=1741189460160"
-                      alt="Download on the App Store"
-                      width={140}
-                      height={42}
-                      className="md:w-[208px] w-[150px] md:h-[68px] h-[48px] pointer-events-none"
-                    />
-                  </Link>
                   <Link
                     href="https://play.google.com/store/apps/details?id=com.prostake.app"
                     target="_blank"
