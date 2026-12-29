@@ -2,10 +2,19 @@
 
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { isEmail } from '@/lib/email-safety';
+import { allowRequest } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
+  if (!allowRequest(req, 'subscribe')) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again later.' },
+      { status: 429 },
+    );
+  }
+
   // 1. Log when the function is first called
   console.log("✅ API route /api/subscribe was hit!");
 
@@ -32,6 +41,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Email is required' }, { status: 400 });
     }
     
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+    }
+
     // 3. Log right before making the call to Resend
     console.log("Attempting to send email with Resend...");
     console.log(`  -> From: 'ProStake <noreply@your-verified-domain.com>'`);

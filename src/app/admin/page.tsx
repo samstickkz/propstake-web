@@ -134,17 +134,15 @@ export default function AdminPage() {
     setPending((cur) => cur.filter((p) => p.id !== id));
     loadDecided();
     if (target?.owner?.email) {
+      // The server checks we are an admin and looks up who to email.
+      const { data } = await supabaseBrowser.auth.getSession();
       fetch("/api/listings/notify-decision", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          to: target.owner.email,
-          listerName: target.owner.fname,
-          listingName: target.name ?? "your listing",
-          listingId: id,
-          decision: approve ? "approved" : "rejected",
-          reason: reason ?? null,
-        }),
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${data.session?.access_token ?? ""}`,
+        },
+        body: JSON.stringify({ listingId: id }),
       }).catch(() => {});
     }
   };
