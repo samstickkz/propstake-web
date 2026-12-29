@@ -56,16 +56,20 @@
   to   { opacity: 1; transform: none; }
 }
 
+/* Served from public/: the production build rewrote relative font URLs here to
+   an unusable webpack:/// address, so the brand font never loaded live. */
 @font-face {
   font-family: "Satoshi";
-  src: url("../fonts/satoshi/Satoshi-Regular.otf") format("opentype"); /* or format('otf') */
+  src: url("/fonts/Satoshi-Regular.otf") format("opentype");
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Satoshi Bold";
-  src: url("../fonts/satoshi/Satoshi-Bold.otf") format("opentype"); /* or format('otf') */
+  src: url("/fonts/Satoshi-Bold.otf") format("opentype");
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
