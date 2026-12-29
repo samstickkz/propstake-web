@@ -7,6 +7,7 @@ import { Resend } from "resend";
 import { createClient } from "@supabase/supabase-js";
 import { cleanSubject, escapeHtml, isEmail, isUuid } from "@/lib/email-safety";
 import { allowRequest } from "@/lib/rate-limit";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -90,24 +91,34 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, emailed: false });
   }
 
-  let listerEmail: string | null = null;
-  if (prop.owner_id) {
-    const { data: owner } = await supabase
-      .from("profiles")
-      .select("email")
-      .eq("id", prop.owner_id)
-      .maybeSingle();
-    listerEmail = owner?.email ?? null;
+  if (!prop.owner_id) {
+    // Admin-curated listing (no owner) — nobody to email.
+    return NextResponse.json({ ok: true, emailed: false });
   }
-  if (!listerEmail) {
-    // Admin-curated listing (no owner_id) — nothing to email.
+
+  // Visitors can't read profiles, so look the lister up with the server key.
+  // Their address is only used here and never sent back to the visitor.
+  const admin = supabaseAdmin();
+  if (!admin) {
+    console.error("SUPABASE_SECRET_KEY not set — enquiry saved, lister not emailed.");
+    return NextResponse.json({ ok: true, emailed: false });
+  }
+  const { data: owner, error: ownerErr } = await admin
+    .from("profiles")
+    .select("email")
+    .eq("id", prop.owner_id)
+    .maybeSingle();
+  if (ownerErr) console.error("enquire owner lookup error:", ownerErr.message);
+  const listerEmail = owner?.email;
+  if (!isEmail(listerEmail)) {
     return NextResponse.json({ ok: true, emailed: false });
   }
 
   const listingUrl = `${SITE}/properties/${body.propertyId}`;
   const resend = new Resend(apiKey);
   try {
-    await resend.emails.send({
+    // Resend returns failures instead of throwing them.
+    const { error } = await resend.emails.send({
       from: FROM,
       to: [listerEmail],
       replyTo: body.email.trim(),
@@ -127,6 +138,7 @@ export async function POST(req: Request) {
           <p style="color:#666;font-size:12px;">Replying to this email reaches the enquirer directly.</p>
         </div>`,
     });
+    if (error) throw error;
     return NextResponse.json({ ok: true, emailed: true });
   } catch (err) {
     console.error("enquire Resend error:", err);
