@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageLayout from "@/components/layouts/page-layout";
+import { SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -77,7 +78,7 @@ export default function AboutPage() {
         <p className="mt-4 text-gray-700">
           Message us on{" "}
           <a
-            href="https://wa.me/2349116762327"
+            href={SUPPORT_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-emerald-700 hover:underline"

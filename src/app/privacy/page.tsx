@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageLayout from "@/components/layouts/page-layout";
+import { SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
 // Every line must match what the app and site really do: when that changes,
 // change this page and the copy in the app (privacy_policy.vm.dart).
 const UPDATED = "29 December 2026";
-
-const WHATSAPP = "https://wa.me/2349116762327";
 
 const sections: { id?: string; title: string; intro?: string; points: string[] }[] = [
   {
@@ -142,14 +141,14 @@ export default function PrivacyPage() {
         <p className="mt-4 text-gray-700">
           Message us on{" "}
           <a
-            href={WHATSAPP}
+            href={SUPPORT_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-emerald-700 hover:underline"
           >
             WhatsApp
           </a>{" "}
-          at +234 911 676 2327.
+          at {SUPPORT_WHATSAPP}.
         </p>
       </main>
     </PageLayout>

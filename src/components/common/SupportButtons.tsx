@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export default function SupportButtons() {
   return (
     <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
       {/* WhatsApp */}
       <Link
-        href="https://wa.me/2349116762327" // Replace with your WhatsApp number
+        href={SUPPORT_WHATSAPP_URL}
         target="_blank"
         className="flex items-center justify-center w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 shadow-lg transition"
       >

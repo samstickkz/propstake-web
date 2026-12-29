@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 const footerLinks = [
   {
@@ -34,7 +35,7 @@ const footerLinks = [
       { name: "FAQ", href: "/faq" },
       { name: "Privacy policy", href: "/privacy" },
       { name: "How it works", href: "/#how-it-works" },
-      { name: "Contact", href: "https://wa.link/ionezt" },
+      { name: "Contact", href: SUPPORT_WHATSAPP_URL },
     ],
   },
 ];

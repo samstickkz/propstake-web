@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageLayout from "@/components/layouts/page-layout";
+import { SUPPORT_WHATSAPP, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 
 export const metadata: Metadata = {
   title: "Frequently asked questions",
@@ -44,7 +45,7 @@ const faqs = [
   },
   {
     q: "How do I reach a person?",
-    a: "Message us on WhatsApp at +234 911 676 2327. The assistant on the site answers common questions any time, and hands you to the team when you need a person.",
+    a: `Message us on WhatsApp at ${SUPPORT_WHATSAPP}. The assistant on the site answers common questions any time, and hands you to the team when you need a person.`,
   },
 ];
 
@@ -86,7 +87,7 @@ export default function FaqPage() {
         <p className="mt-10 text-gray-700">
           Still unsure?{" "}
           <a
-            href="https://wa.me/2349116762327"
+            href={SUPPORT_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-emerald-700 hover:underline"
