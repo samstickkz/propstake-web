@@ -37,13 +37,13 @@ const TYPE_COLOR: Record<MapPoint["type"], string> = {
 
 function makeIcon(color: string) {
   // Inline SVG pin so we don't need to fix leaflet's default-icon asset paths.
+  // Leaflet already puts the tip on the spot via iconAnchor: shifting the SVG
+  // here as well moved every pin up and left (Dubai showed up in Iran).
   const html = `
-    <span style="display:inline-block;transform:translate(-50%,-100%);">
-      <svg width="28" height="38" viewBox="0 0 28 38" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 24 14 24s14-14.5 14-24c0-7.73-6.27-14-14-14z" fill="${color}"/>
-        <circle cx="14" cy="14" r="5" fill="white"/>
-      </svg>
-    </span>`;
+    <svg style="display:block" width="28" height="38" viewBox="0 0 28 38" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 24 14 24s14-14.5 14-24c0-7.73-6.27-14-14-14z" fill="${color}"/>
+      <circle cx="14" cy="14" r="5" fill="white"/>
+    </svg>`;
   return L.divIcon({
     className: "",
     html,
