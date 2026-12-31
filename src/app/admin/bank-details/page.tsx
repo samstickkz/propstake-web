@@ -22,6 +22,15 @@ type Settings = {
 
 type Form = Pick<Settings, "bank_name" | "account_name" | "account_number" | "bank_enabled">;
 
+type Change = {
+  id: number;
+  changed_at: string;
+  changed_by_email: string | null;
+  old_values: Partial<Settings>;
+  new_values: Partial<Settings>;
+  alert_delivered: boolean;
+};
+
 const COLUMNS =
   "bank_name, account_name, account_number, bank_enabled, currency, usd_rate, updated_at";
 
@@ -58,6 +67,14 @@ const LABELS: Record<keyof Form, string> = {
 const show = (key: keyof Form, f: Form) =>
   key === "bank_enabled" ? (f.bank_enabled ? "On" : "Off") : f[key] || "Empty";
 
+const HISTORY_LABELS = { ...LABELS, usd_rate: "Rate", currency: "Currency" };
+
+const historyValue = (v: unknown) =>
+  typeof v === "boolean" ? (v ? "On" : "Off") : v === "" || v == null ? "Empty" : String(v);
+
+const when = (iso: string) =>
+  new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
 const inputClass =
   "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900";
 
@@ -70,10 +87,23 @@ export default function AdminBankDetailsPage() {
 
   const [saved, setSaved] = useState<Settings | null>(null);
   const [form, setForm] = useState<Form | null>(null);
+  const [history, setHistory] = useState<Change[] | null>(null);
+  const [historyErr, setHistoryErr] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [repeat, setRepeat] = useState("");
+
+  // The database writes this list itself on every change; the page only reads it.
+  const loadHistory = useCallback(async () => {
+    const { data, error: err } = await supabaseBrowser
+      .from("payment_settings_history")
+      .select("id, changed_at, changed_by_email, old_values, new_values, alert_delivered")
+      .order("id", { ascending: false })
+      .limit(20);
+    setHistoryErr(!!err);
+    if (!err) setHistory(data as Change[]);
+  }, []);
 
   const load = useCallback(async () => {
     const { data, error: err } = await supabaseBrowser
@@ -107,8 +137,8 @@ export default function AdminBankDetailsPage() {
       return;
     }
     setPhase("ready");
-    await load();
-  }, [load]);
+    await Promise.all([load(), loadHistory()]);
+  }, [load, loadHistory]);
 
   useEffect(() => {
     resolveSession();
@@ -173,6 +203,7 @@ export default function AdminBankDetailsPage() {
     setSaved(data as Settings);
     setForm(toForm(data as Settings));
     setDone(true);
+    loadHistory();
   }
 
   if (phase === "loading") {
@@ -309,7 +340,7 @@ export default function AdminBankDetailsPage() {
               <br />
               Last changed:{" "}
               {saved.updated_at
-                ? new Date(saved.updated_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })
+                ? when(saved.updated_at)
                 : "never"}
             </p>
             <button
@@ -320,6 +351,41 @@ export default function AdminBankDetailsPage() {
             </button>
           </div>
         </form>
+      )}
+
+      {saved && (
+        <section className="mt-10">
+          <h2 className="font-display text-lg font-semibold text-gray-900">Changes</h2>
+          {historyErr && (
+            <p className="mt-2 text-sm text-red-700">The list of changes could not be loaded.</p>
+          )}
+          {!historyErr && history?.length === 0 && (
+            <p className="mt-2 text-sm text-gray-500">No changes yet.</p>
+          )}
+          {!historyErr && !!history?.length && (
+            <ul className="mt-2 divide-y divide-gray-100">
+              {history.map((c) => (
+                <li key={c.id} className="py-4 text-sm">
+                  <p className="text-xs text-gray-500">
+                    {when(c.changed_at)} · {c.changed_by_email ?? "Directly in the database"}
+                  </p>
+                  {(Object.keys(HISTORY_LABELS) as (keyof typeof HISTORY_LABELS)[])
+                    .filter((k) => c.old_values[k] !== c.new_values[k])
+                    .map((k) => (
+                      <p key={k} className="mt-1 break-words text-gray-900">
+                        {HISTORY_LABELS[k]}:{" "}
+                        <span className="text-gray-400 line-through">{historyValue(c.old_values[k])}</span>{" "}
+                        <span className="font-semibold">{historyValue(c.new_values[k])}</span>
+                      </p>
+                    ))}
+                  {!c.alert_delivered && (
+                    <p className="mt-1 text-xs text-amber-700">Email alert not confirmed</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
 
       {confirming && next && before && (
