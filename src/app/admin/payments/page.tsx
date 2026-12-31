@@ -212,7 +212,7 @@ export default function AdminPaymentsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-2xl font-semibold text-gray-900 sm:text-3xl">
             Payments
@@ -222,9 +222,14 @@ export default function AdminPaymentsPage() {
             confirms here. Confirming moves the listing&rsquo;s funding bar.
           </p>
         </div>
-        <Link href="/admin" className="text-sm font-semibold text-emerald-700 hover:underline">
-          Listings →
-        </Link>
+        <div className="flex shrink-0 gap-4 text-sm font-semibold text-emerald-700">
+          <Link href="/admin/bank-details" className="hover:underline">
+            Bank details →
+          </Link>
+          <Link href="/admin" className="hover:underline">
+            Listings →
+          </Link>
+        </div>
       </div>
 
       <div className="mt-6 inline-flex rounded-xl bg-gray-100 p-1">
