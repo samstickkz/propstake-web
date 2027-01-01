@@ -49,7 +49,7 @@ const sections: { id?: string; title: string; intro?: string; points: string[] }
     points: [
       "Supabase stores our database, files and logins.",
       "Vercel hosts this website.",
-      "Brevo sends our account emails, and Resend sends emails from this website.",
+      "Brevo sends our account emails and the emails from this website.",
       "Google handles sign-in in the app, if you choose it, and measures visits to this website.",
       "Replio runs the chat on this website, and WhatsApp carries messages you send us there.",
       "Banks and payment companies process bank transfers.",

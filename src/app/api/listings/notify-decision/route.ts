@@ -1,5 +1,5 @@
 // Sends an email to a lister when their listing is approved or rejected
-// (#19). Server-only — uses RESEND_API_KEY which never reaches the client.
+// (#19). Server-only — uses BREVO_API_KEY which never reaches the client.
 // Gracefully no-ops if the key isn't configured so the admin flow doesn't
 // break in environments without email set up.
 //
@@ -7,13 +7,12 @@
 // the recipient, decision and wording all come from the database.
 
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
 import { createClient } from '@supabase/supabase-js';
+import { emailConfigured, sendEmail } from '@/lib/brevo';
 import { cleanSubject, escapeHtml, isEmail, isUuid } from '@/lib/email-safety';
 
 export const dynamic = 'force-dynamic';
 
-const FROM = 'PropStake <noreply@propstake.org>';
 const SITE = 'https://www.propstake.org';
 
 export async function POST(req: Request) {
@@ -81,14 +80,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, skipped: true });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  if (!emailConfigured()) {
     // Don't break the admin flow if email isn't configured yet.
-    console.warn('RESEND_API_KEY not set — notify-decision is a no-op.');
+    console.warn('BREVO_API_KEY not set — notify-decision is a no-op.');
     return NextResponse.json({ ok: true, skipped: true });
   }
 
-  const resend = new Resend(apiKey);
   const rawName = listing.name ?? 'your listing';
   const name = escapeHtml(rawName);
   const hello = owner.fname ? `Hi ${escapeHtml(owner.fname)},` : 'Hi,';
@@ -96,9 +93,8 @@ export async function POST(req: Request) {
 
   try {
     if (listing.status === 'approved') {
-      const { error } = await resend.emails.send({
-        from: FROM,
-        to: [owner.email],
+      await sendEmail({
+        to: owner.email,
         subject: cleanSubject(`Your listing "${rawName}" is live`),
         html: `
           <div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
@@ -110,12 +106,10 @@ export async function POST(req: Request) {
             <p style="color:#666;font-size:13px;">You can manage all your listings from the PropStake app under <em>My Listings</em>.</p>
           </div>`,
       });
-      if (error) throw error;
     } else {
       const reason = listing.rejection_reason?.trim();
-      const { error } = await resend.emails.send({
-        from: FROM,
-        to: [owner.email],
+      await sendEmail({
+        to: owner.email,
         subject: cleanSubject(`Your listing "${rawName}" needs an update`),
         html: `
           <div style="font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
@@ -126,11 +120,10 @@ export async function POST(req: Request) {
             <p style="color:#666;font-size:13px;">If you think this was a mistake, reply to this email.</p>
           </div>`,
       });
-      if (error) throw error;
     }
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error('notify-decision Resend error:', err);
+    console.error('notify-decision email error:', err);
     return NextResponse.json({ error: 'Email send failed' }, { status: 500 });
   }
 }

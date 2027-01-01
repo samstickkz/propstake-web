@@ -23,7 +23,7 @@ Styling: Tailwind CSS
 
 Deployment: Vercel
 
-Email Services: Resend
+Email Services: Brevo
 
 Analytics: Google Analytics
 
